@@ -28,7 +28,6 @@ export default function IletisimPage() {
     setIsSubmitting(true);
     setSubmitStatus(null);
 
-    // Simüle edilmiş form gönderimi
     setTimeout(() => {
       setIsSubmitting(false);
       setSubmitStatus("success");
@@ -51,107 +50,106 @@ export default function IletisimPage() {
       id: 1,
       title: "Telefon",
       value: "+90 (555) 123 45 67",
-      icon: (
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-        </svg>
-      ),
+      icon: "📞",
       link: "tel:+905551234567"
     },
     {
       id: 2,
       title: "E-posta",
-      value: "info@greenmind.com",
-      icon: (
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-        </svg>
-      ),
-      link: "mailto:info@greenmind.com"
+      value: "info@kepenxia.com",
+      icon: "✉️",
+      link: "mailto:info@kepenxia.com"
     },
     {
       id: 3,
-      title: "Skyland İstanbul",
-      value: "Huzur, Azerbaycan Cd. No:4, 34415 Sarıyer/İstanbul",
-      icon: (
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-        </svg>
-      ),
+      title: "Adres",
+      value: "İstanbul, Türkiye",
+      icon: "📍",
       link: null
     }
   ];
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-black page-transition">
-      {/* Navbar */}
+      <div className="fixed inset-0 z-0">
+        <div className="absolute inset-0 bg-gradient-to-b from-black via-slate-950 to-black"></div>
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute inset-0" style={{
+            backgroundImage: `
+              linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px)
+            `,
+            backgroundSize: '40px 40px'
+          }}></div>
+        </div>
+      </div>
+
       <Navbar variant="fixed" />
 
-      {/* Hero Section */}
-      <section className="relative w-full min-h-[60vh] overflow-hidden flex items-center bg-gradient-to-b from-black via-gray-900 to-black">
+      <section className="relative w-full min-h-[50vh] overflow-hidden flex items-center z-10">
         <div className="relative z-20 w-full max-w-7xl mx-auto px-4 text-center">
-          <h1 className="text-5xl md:text-6xl font-bold mb-6">
-            <span className="bg-gradient-to-r from-[#6DA5FF] to-[#3ADC51] bg-clip-text text-transparent">
-              İletişim
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/30 mb-6 backdrop-blur-md">
+            <span className="text-cyan-300 font-semibold text-xs tracking-wider">CONTACT US</span>
+          </div>
+          <h1 className="text-5xl md:text-6xl font-black mb-4">
+            <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+              İLETİŞİM
             </span>
           </h1>
-          <p className="text-white/90 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
-            Sorularınız, önerileriniz veya destek talepleriniz için bizimle iletişime geçin. 
-            Size en kısa sürede dönüş yapacağız.
+          <p className="text-base text-white/60 max-w-2xl mx-auto">
+            Sorularınız, önerileriniz veya destek talepleriniz için bizimle iletişime geçin.
           </p>
         </div>
       </section>
 
-      {/* Contact Methods */}
-      <section className="relative py-20 px-4 bg-gradient-to-b from-black via-gray-900 to-black">
+      <section className="relative py-16 px-4 z-10">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
             {contactMethods.map((method) => (
               <div
                 key={method.id}
-                className="relative rounded-xl bg-white/5 backdrop-blur-md border border-white/10 p-6 hover:bg-white/10 transition-all duration-300 group text-center"
+                className="group relative"
               >
-                <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-[#6DA5FF] to-[#3ADC51] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                <div className="text-white mb-4 flex justify-center">
-                  {method.icon}
+                <div className="relative rounded-xl bg-gradient-to-br from-slate-900/50 to-black border border-cyan-500/20 p-6 hover:border-cyan-400 transition-all duration-300 backdrop-blur-xl text-center">
+                  <div className="text-3xl mb-3">{method.icon}</div>
+                  <h3 className="text-base font-bold text-white mb-2">
+                    {method.title}
+                  </h3>
+                  {method.link ? (
+                    <a
+                      href={method.link}
+                      className="text-white/60 hover:text-cyan-400 transition-colors text-sm"
+                    >
+                      {method.value}
+                    </a>
+                  ) : (
+                    <p className="text-white/60 text-sm">
+                      {method.value}
+                    </p>
+                  )}
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-2">
-                  {method.title}
-                </h3>
-                {method.link ? (
-                  <a
-                    href={method.link}
-                    className="text-white/70 hover:text-white transition-colors text-sm"
-                  >
-                    {method.value}
-                  </a>
-                ) : (
-                  <p className="text-white/70 text-sm">
-                    {method.value}
-                  </p>
-                )}
               </div>
             ))}
           </div>
 
-          {/* Contact Form */}
           <div className="max-w-3xl mx-auto">
-            <div className="relative rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 p-8 md:p-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-8 text-center">
-                Bize Mesaj Gönderin
+            <div className="relative rounded-2xl bg-gradient-to-br from-slate-900/50 to-black border border-cyan-500/20 backdrop-blur-xl p-8 md:p-10">
+              <h2 className="text-3xl md:text-4xl font-black text-white mb-8 text-center">
+                <span className="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+                  MESAJ GÖNDER
+                </span>
               </h2>
 
               {submitStatus === "success" && (
-                <div className="mb-6 p-4 rounded-lg bg-green-500/20 border border-green-500/50 text-green-400 text-center">
-                  Mesajınız başarıyla gönderildi! En kısa sürede size dönüş yapacağız.
+                <div className="mb-6 p-4 rounded-lg bg-emerald-500/20 border border-emerald-500/50 text-emerald-400 text-center text-sm">
+                  ✓ Mesajınız başarıyla gönderildi! En kısa sürede size dönüş yapacağız.
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div>
-                    <label htmlFor="name" className="block text-white mb-2 text-sm font-medium">
+                    <label htmlFor="name" className="block text-white mb-2 text-xs font-bold">
                       Ad Soyad *
                     </label>
                     <input
@@ -161,12 +159,12 @@ export default function IletisimPage() {
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-white/50 focus:outline-none focus:border-[#3ADC51] transition-colors"
+                      className="w-full px-4 py-3 rounded-lg bg-slate-800/50 border border-cyan-500/30 text-white placeholder-white/50 focus:outline-none focus:border-cyan-500 transition-colors backdrop-blur-sm text-sm"
                       placeholder="Adınız ve Soyadınız"
                     />
                   </div>
                   <div>
-                    <label htmlFor="email" className="block text-white mb-2 text-sm font-medium">
+                    <label htmlFor="email" className="block text-white mb-2 text-xs font-bold">
                       E-posta *
                     </label>
                     <input
@@ -176,15 +174,15 @@ export default function IletisimPage() {
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-white/50 focus:outline-none focus:border-[#3ADC51] transition-colors"
+                      className="w-full px-4 py-3 rounded-lg bg-slate-800/50 border border-cyan-500/30 text-white placeholder-white/50 focus:outline-none focus:border-cyan-500 transition-colors backdrop-blur-sm text-sm"
                       placeholder="ornek@email.com"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div>
-                    <label htmlFor="phone" className="block text-white mb-2 text-sm font-medium">
+                    <label htmlFor="phone" className="block text-white mb-2 text-xs font-bold">
                       Telefon
                     </label>
                     <input
@@ -193,12 +191,12 @@ export default function IletisimPage() {
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-white/50 focus:outline-none focus:border-[#3ADC51] transition-colors"
+                      className="w-full px-4 py-3 rounded-lg bg-slate-800/50 border border-cyan-500/30 text-white placeholder-white/50 focus:outline-none focus:border-cyan-500 transition-colors backdrop-blur-sm text-sm"
                       placeholder="+90 (555) 123 45 67"
                     />
                   </div>
                   <div>
-                    <label htmlFor="subject" className="block text-white mb-2 text-sm font-medium">
+                    <label htmlFor="subject" className="block text-white mb-2 text-xs font-bold">
                       Konu *
                     </label>
                     <input
@@ -208,14 +206,14 @@ export default function IletisimPage() {
                       value={formData.subject}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-white/50 focus:outline-none focus:border-[#3ADC51] transition-colors"
+                      className="w-full px-4 py-3 rounded-lg bg-slate-800/50 border border-cyan-500/30 text-white placeholder-white/50 focus:outline-none focus:border-cyan-500 transition-colors backdrop-blur-sm text-sm"
                       placeholder="Mesaj konusu"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="block text-white mb-2 text-sm font-medium">
+                  <label htmlFor="message" className="block text-white mb-2 text-xs font-bold">
                     Mesajınız *
                   </label>
                   <textarea
@@ -225,7 +223,7 @@ export default function IletisimPage() {
                     onChange={handleChange}
                     required
                     rows={6}
-                    className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-white/50 focus:outline-none focus:border-[#3ADC51] transition-colors resize-none"
+                    className="w-full px-4 py-3 rounded-lg bg-slate-800/50 border border-cyan-500/30 text-white placeholder-white/50 focus:outline-none focus:border-cyan-500 transition-colors resize-none backdrop-blur-sm text-sm"
                     placeholder="Mesajınızı buraya yazın..."
                   />
                 </div>
@@ -234,9 +232,9 @@ export default function IletisimPage() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="px-8 py-3 rounded-lg bg-gradient-to-r from-[#6DA5FF] to-[#3ADC51] text-white font-semibold hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-10 py-3 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-bold text-base hover:scale-105 transition-transform disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    {isSubmitting ? "Gönderiliyor..." : "Mesaj Gönder"}
+                    {isSubmitting ? "GÖNDERİLİYOR..." : "MESAJ GÖNDER"}
                   </button>
                 </div>
               </form>
@@ -245,9 +243,7 @@ export default function IletisimPage() {
         </div>
       </section>
 
-      {/* Footer */}
       <Footer />
     </div>
   );
 }
-

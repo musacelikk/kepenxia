@@ -9,7 +9,7 @@ export default function Navbar({ variant = "fixed" }) {
 
   const navClasses = variant === "transparent" 
     ? "relative z-20 bg-transparent backdrop-blur-sm"
-    : "fixed top-0 left-0 right-0 z-50 bg-black/30 backdrop-blur-md border-b border-white/10";
+    : "fixed top-0 left-0 right-0 z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-700/50";
 
   const containerClasses = variant === "transparent"
     ? "container mx-auto px-6 py-6"
@@ -25,38 +25,41 @@ export default function Navbar({ variant = "fixed" }) {
         <div className={innerClasses}>
           {/* Logo and Brand Name */}
           <Link href="/" className="flex items-center gap-3">
-            <Image
-              src="/l.png"
-              alt="GreenMind"
-              width={140}
-              height={50}
-              className="object-contain"
-              priority
-            />
-            {variant === "transparent" && (
-              <span className="text-white text-xl font-semibold"></span>
-            )}
+            <div className="flex items-center gap-2">
+              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
+                <span className="text-white font-bold text-xl">K</span>
+              </div>
+              <span className="text-white text-xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+                Kepenxia
+              </span>
+            </div>
           </Link>
 
           {/* Navigation Links */}
           <div className="hidden md:flex items-center gap-8">
             <Link
               href="/urunler"
-              className="text-white hover:text-gray-300 transition text-base font-medium"
+              className="text-white/80 hover:text-white transition text-base font-medium"
             >
               Ürünler
             </Link>
             <Link
               href="/destek"
-              className="text-white hover:text-gray-300 transition text-base font-medium"
+              className="text-white/80 hover:text-white transition text-base font-medium"
             >
               Destek
             </Link>
             <Link
               href="/iletisim"
-              className="text-white hover:text-gray-300 transition text-base font-medium"
+              className="text-white/80 hover:text-white transition text-base font-medium"
             >
               İletişim
+            </Link>
+            <Link
+              href="/iletisim"
+              className="px-6 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-semibold hover:opacity-90 transition-opacity"
+            >
+              Demo Talep Et
             </Link>
           </div>
 
@@ -88,7 +91,7 @@ export default function Navbar({ variant = "fixed" }) {
               href="/urunler"
               className={variant === "transparent" 
                 ? "block text-white py-2 hover:text-gray-300 transition"
-                : "block px-3 py-2 text-white hover:bg-white/10 rounded transition"
+                : "block px-3 py-2 text-white/80 hover:bg-slate-800 rounded transition"
               }
               onClick={() => setIsMenuOpen(false)}
             >
@@ -98,7 +101,7 @@ export default function Navbar({ variant = "fixed" }) {
               href="/destek"
               className={variant === "transparent" 
                 ? "block text-white py-2 hover:text-gray-300 transition"
-                : "block px-3 py-2 text-white hover:bg-white/10 rounded transition"
+                : "block px-3 py-2 text-white/80 hover:bg-slate-800 rounded transition"
               }
               onClick={() => setIsMenuOpen(false)}
             >
@@ -108,11 +111,18 @@ export default function Navbar({ variant = "fixed" }) {
               href="/iletisim"
               className={variant === "transparent" 
                 ? "block text-white py-2 hover:text-gray-300 transition"
-                : "block px-3 py-2 text-white hover:bg-white/10 rounded transition"
+                : "block px-3 py-2 text-white/80 hover:bg-slate-800 rounded transition"
               }
               onClick={() => setIsMenuOpen(false)}
             >
               İletişim
+            </Link>
+            <Link
+              href="/iletisim"
+              className="block px-3 py-2 mt-4 rounded-lg bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-semibold text-center"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              Demo Talep Et
             </Link>
           </div>
         )}
@@ -120,4 +130,3 @@ export default function Navbar({ variant = "fixed" }) {
     </nav>
   );
 }
-
